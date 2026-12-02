@@ -17,7 +17,7 @@
 
 add_library(lrz_device SHARED lrz.cpp session.cpp)
 
-fetch_qdmi("Munich-Quantum-Software-Stack" "v1.3.1")
+fetch_qdmi("Munich-Quantum-Software-Stack" "v1.3.2")
 
 target_link_libraries(lrz_device PUBLIC qdmi::qdmi qdmi::qdmi_project_warnings
                                         mqss_client)

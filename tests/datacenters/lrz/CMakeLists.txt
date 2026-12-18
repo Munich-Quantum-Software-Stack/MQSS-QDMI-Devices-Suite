@@ -31,8 +31,11 @@ target_link_libraries(
 
 add_dependencies(LRZBackendTest qdmi_test_lrz_device_defs)
 
-gtest_discover_tests(LRZBackendTest DISCOVERY_TIMEOUT 60)
+gtest_discover_tests(LRZBackendTest DISCOVERY_TIMEOUT 60
+                     PROPERTIES SKIP_REGULAR_EXPRESSION "\\[  SKIPPED \\]")
 
-target_compile_options(LRZBackendTest INTERFACE --coverage -fprofile-arcs
+if(ENABLE_COVERAGE)
+  target_compile_options(LRZBackendTest PRIVATE --coverage -fprofile-arcs
                                                 -ftest-coverage -O0)
-target_link_libraries(LRZBackendTest INTERFACE gcov --coverage)
+  target_link_libraries(LRZBackendTest PRIVATE gcov --coverage)
+endif()

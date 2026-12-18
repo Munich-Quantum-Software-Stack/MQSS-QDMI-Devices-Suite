@@ -35,15 +35,6 @@
 #define LRZ_HOST_URL "LRZ_HOST_URL"
 #define MQP_SECRET_TOKEN "MQP_SECRET_TOKEN"
 
-#define EXIT_ON_FAIL(func, msg)                                                \
-  {                                                                            \
-    err = func;                                                                \
-    if (err != QDMI_SUCCESS) {                                                 \
-      std::cout << msg << std::endl;                                           \
-      exit(err);                                                               \
-    }                                                                          \
-  }
-
 #define CHECK_DEVICE_STATUS(device_status, expected_value)                     \
   {                                                                            \
     ASSERT_EQ(LRZ_QDMI_device_session_query_device_property(                   \
@@ -80,38 +71,51 @@ class LRZBackendTest : public ::testing::Test {
 public:
 protected:
   static LRZ_QDMI_Device_Session device_session;
+  static bool device_initialized;
+
   static void SetUpTestSuite() {
+    const char *hostname = getenv(LRZ_HOST_URL);
+    const char *token = getenv(MQP_SECRET_TOKEN);
 
-    char *hostname = getenv(LRZ_HOST_URL);
-    char *token = getenv(MQP_SECRET_TOKEN);
-    int err;
-    EXIT_ON_FAIL(LRZ_QDMI_device_initialize(),
-                 "Failed to initialize the device");
+    if (!hostname || !*hostname || !token || !*token) {
+      GTEST_SKIP() << "LRZ_HOST_URL and MQP_SECRET_TOKEN must be set";
+    }
 
-    err = LRZ_QDMI_device_session_alloc(&device_session);
+    ASSERT_EQ(LRZ_QDMI_device_initialize(), QDMI_SUCCESS);
+    device_initialized = true;
 
-    err = LRZ_QDMI_device_session_set_parameter(
-        device_session, QDMI_DEVICE_SESSION_PARAMETER_BASEURL,
-        strlen(hostname) * sizeof(char) + 1, hostname);
+    ASSERT_EQ(LRZ_QDMI_device_session_alloc(&device_session), QDMI_SUCCESS);
 
-    err = LRZ_QDMI_device_session_set_parameter(
-        device_session, QDMI_DEVICE_SESSION_PARAMETER_TOKEN,
-        strlen(token) * sizeof(char) + 1, token);
+    ASSERT_EQ(LRZ_QDMI_device_session_set_parameter(
+                  device_session, QDMI_DEVICE_SESSION_PARAMETER_BASEURL,
+                  strlen(hostname) + 1, hostname),
+              QDMI_SUCCESS);
 
-    LRZ_QDMI_device_session_init(device_session);
-    ASSERT_EQ(err, QDMI_SUCCESS);
+    ASSERT_EQ(LRZ_QDMI_device_session_set_parameter(
+                  device_session, QDMI_DEVICE_SESSION_PARAMETER_TOKEN,
+                  strlen(token) + 1, token),
+              QDMI_SUCCESS);
+
+    ASSERT_EQ(LRZ_QDMI_device_session_init(device_session), QDMI_SUCCESS);
   }
 
   static void TearDownTestSuite() {
-    LRZ_QDMI_device_session_free(device_session);
+    if (device_session != nullptr) {
+      LRZ_QDMI_device_session_free(device_session);
+      device_session = nullptr;
+    }
 
-    LRZ_QDMI_device_finalize();
+    if (device_initialized) {
+      LRZ_QDMI_device_finalize();
+      device_initialized = false;
+    }
   }
 
   void SetUp() override {}
 };
 
 LRZ_QDMI_Device_Session LRZBackendTest::device_session = nullptr;
+bool LRZBackendTest::device_initialized = false;
 
 namespace {
 std::string Get_test_circuit() {

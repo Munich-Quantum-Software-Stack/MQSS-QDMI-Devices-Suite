@@ -29,6 +29,8 @@ target_include_directories(
                     ${MQSS_CLIENT_INCLUDE_DIRS} ${CMAKE_CURRENT_SOURCE_DIR})
 add_library(qdmi::lrz_device ALIAS lrz_device)
 
-target_compile_options(lrz_device PRIVATE --coverage -fprofile-arcs
-                                          -ftest-coverage -O0)
-target_link_libraries(lrz_device PRIVATE gcov --coverage)
+if(ENABLE_COVERAGE)
+  target_compile_options(lrz_device PRIVATE --coverage -fprofile-arcs
+                                            -ftest-coverage -O0)
+  target_link_libraries(lrz_device PRIVATE gcov --coverage)
+endif()

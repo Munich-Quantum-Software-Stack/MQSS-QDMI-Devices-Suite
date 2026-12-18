@@ -23,6 +23,17 @@ project(
   DESCRIPTION "QDMI Backends"
   LANGUAGES C)
 
+# Default to Release for standalone single-configuration builds.
+if(PROJECT_IS_TOP_LEVEL
+   AND NOT CMAKE_BUILD_TYPE
+   AND NOT CMAKE_CONFIGURATION_TYPES)
+  set(CMAKE_BUILD_TYPE
+      Release
+      CACHE STRING "Build type" FORCE)
+  set_property(CACHE CMAKE_BUILD_TYPE PROPERTY STRINGS Debug Release
+                                               RelWithDebInfo MinSizeRel)
+endif()
+
 # Generate compile_commands.json to make it easier to work with clang based
 # tools
 set(CMAKE_EXPORT_COMPILE_COMMANDS
@@ -31,6 +42,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS
 
 option(BUILD_BACKEND_TESTS "Build the backend tests" ON)
 option(BUILD_DOCUMENTATION "Build the documentations" OFF)
+option(ENABLE_COVERAGE "Enable code coverage instrumentation" OFF)
 
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 
@@ -97,6 +109,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_subdirectory(src)
 
 if(BUILD_BACKEND_TESTS)
+  enable_testing()
   add_subdirectory(tests)
 endif()
 

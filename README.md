@@ -95,6 +95,8 @@ transparent and open discussion as much as possible.
 
 ## Experimental IQM Pulse module
 
-For the GTC 2027 QIR Pulse work stream, developers can build the opt-in
-`iqm-pulse` backend. See [IQM Pulse device](src/datacenters/iqm-pulse/README.md)
-for the restricted QDMI format, test procedure, and live acceptance boundary.
+<!-- Tracking: GTC27 -->
+
+Developers can build the opt-in `iqm-pulse` backend. See
+[IQM Pulse device](src/qpus/iqm-pulse/README.md) for the restricted QDMI format, test procedure, and
+live acceptance boundary.

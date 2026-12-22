@@ -1,0 +1,10 @@
+# Author: Jorge Echavarria
+iqm-client==33.0.4
+iqm-data-definitions==2.22
+iqm-exa-common==27.4.4
+iqm-pulla==12.0.4
+iqm-pulse==12.7.4
+iqm-station-control-client==12.0.4
+llvmlite==0.50.0
+opentelemetry-exporter-otlp==1.27.0
+pytest==9.2.0

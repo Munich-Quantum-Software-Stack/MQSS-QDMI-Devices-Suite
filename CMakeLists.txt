@@ -47,7 +47,7 @@ option(ENABLE_COVERAGE "Enable code coverage instrumentation" OFF)
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 
 # Available modules
-set(AVAILABLE_MODULES lrz eviden dcdb)
+set(AVAILABLE_MODULES lrz eviden dcdb iqm-pulse)
 
 # Main config variable for users
 set(BUILD_MODULE
@@ -75,6 +75,10 @@ if(BUILD_MODULE STREQUAL "lrz")
   option(BUILD_BACKEND_LRZ "Build LRZ Backend" ON)
 elseif(BUILD_MODULE STREQUAL "eviden")
   option(BUILD_BACKEND_EVIDEN "Build EVIDEN Backend" ON)
+elseif(BUILD_MODULE STREQUAL "iqm-pulse")
+  # Separate opt-in pulse backend; leave the LRZ proxy and gate drivers
+  # unchanged.
+  option(BUILD_BACKEND_IQM_PULSE "Build IQM Pulse Backend" ON)
 elseif(BUILD_MODULE STREQUAL "dcdb")
   option(BUILD_BACKEND_DCDB "Build DCDB Backend" ON)
 endif()

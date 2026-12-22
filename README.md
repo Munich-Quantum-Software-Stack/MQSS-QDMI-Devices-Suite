@@ -92,3 +92,9 @@ Please try to use the publicly accessible GitHub channels
 [discussions](https://github.com/Munich-Quantum-Software-Stack/QDMI-Devices/discussions),
 [pull requests](https://github.com/Munich-Quantum-Software-Stack/QDMI-Devices/pulls)) to allow for a
 transparent and open discussion as much as possible.
+
+## Experimental IQM Pulse module
+
+For the GTC 2027 QIR Pulse work stream, developers can build the opt-in
+`iqm-pulse` backend. See [IQM Pulse device](src/datacenters/iqm-pulse/README.md)
+for the restricted QDMI format, test procedure, and live acceptance boundary.

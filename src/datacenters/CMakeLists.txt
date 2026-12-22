@@ -17,3 +17,7 @@
 if(BUILD_BACKEND_LRZ)
   add_subdirectory(lrz)
 endif()
+
+if(BUILD_BACKEND_IQM_PULSE)
+  add_subdirectory(iqm-pulse)
+endif()
